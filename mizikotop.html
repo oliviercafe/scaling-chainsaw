@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIZIKOTOP | Official Band Website</title>
+    <meta name="description" content="Official website of MIZIKOTOP. High-energy rhythms, live tour dates, music releases, and booking information.">
+
+    <!-- Google Fonts: Anton (Condensed Display) & Inter (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#DF9D0B',
+                            goldLight: '#F2B629',
+                            espresso: '#261200',
+                            dark: '#1A0C00',
+                            tint: '#FFF8E7',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 18s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+                            '50%': { opacity: 0.8, transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations, Equalizer, and Scroll Reveal -->
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #1A0C00;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Signature Split-Color Logo Text */
+        .logo-split {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.02em;
+            line-height: 0.9;
+        }
+
+        /* Equalizer Bar Animations */
+        .eq-bar {
+            width: 6px;
+            background-color: #261200;
+            border-radius: 9999px;
+            animation: eqBounce 1.2s ease-in-out infinite;
+        }
+        .eq-bar-gold {
+            background-color: #DF9D0B;
+        }
+        @keyframes eqBounce {
+            0%, 100% { height: 12px; }
+            50% { height: 48px; }
+        }
+        .eq-bar:nth-child(1) { animation-delay: 0.0s; }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.3s; }
+        .eq-bar:nth-child(6) { animation-delay: 0.5s; }
+        .eq-bar:nth-child(7) { animation-delay: 0.15s; }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Audio Player Playing State */
+        .paused .eq-bar {
+            animation-play-state: paused !important;
+            height: 8px !important;
+        }
+        .paused .vinyl-disc {
+            animation-play-state: paused !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A0C00;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DF9D0B;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F2B629;
+        }
+
+        /* Hero Diagonal Pattern Overlay */
+        .hero-pattern {
+            background-image: radial-gradient(#261200 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        /* Mobile Menu Drawer Transition */
+        #mobile-menu {
+            transition: max-height 0.35s ease-in-out, opacity 0.35s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-espresso selection:text-brand-gold">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-brand-espresso/95 backdrop-blur-md border-b border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo (Split-color on Gold Pill) -->
+                <!-- Brand Logo (Official Unaltered Image on Gold Background) -->
+                <!-- NOTE: Place 'LOGO-Mizikotop-Transparent.png' in the same directory as index.html in your GitHub repository. -->
+                <a href="#home" class="group flex items-center gap-2 focus:outline-none">
+                    <div class="bg-brand-gold px-3 py-1 rounded-lg shadow-lg flex items-center justify-center">
+                        <img src="LOGO-Mizikotop-Transparent.png" alt="MIZIKOTOP Caribbean Band Official Logo" class="h-10 sm:h-12 w-auto object-contain" />
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-gold transition-colors">Home</a>
+                    <a href="#tour" class="text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-gold transition-colors">Tour Dates</a>
+                    <a href="#band" class="text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-gold transition-colors">Band</a>
+                    <a href="#gallery" class="text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-gold transition-colors">Gallery</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-brand-gold hover:bg-brand-goldLight text-brand-espresso font-bold uppercase tracking-wider text-sm rounded-lg shadow-md transition-all transform hover:-translate-y-0.5">
+                        Book Us
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden text-brand-gold hover:text-white p-2 rounded-lg focus:outline-none transition-colors">
+                    <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="md:hidden bg-brand-dark border-b border-brand-gold/20">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#home" class="mobile-link px-4 py-3 rounded-lg text-base font-semibold uppercase tracking-wider text-white hover:bg-brand-espresso hover:text-brand-gold transition-colors">Home</a>
+                <a href="#tour" class="mobile-link px-4 py-3 rounded-lg text-base font-semibold uppercase tracking-wider text-white hover:bg-brand-espresso hover:text-brand-gold transition-colors">Tour Dates</a>
+                <a href="#band" class="mobile-link px-4 py-3 rounded-lg text-base font-semibold uppercase tracking-wider text-white hover:bg-brand-espresso hover:text-brand-gold transition-colors">Band</a>
+                <a href="#gallery" class="mobile-link px-4 py-3 rounded-lg text-base font-semibold uppercase tracking-wider text-white hover:bg-brand-espresso hover:text-brand-gold transition-colors">Gallery</a>
+                <a href="#contact" class="mobile-link mt-2 px-4 py-3 bg-brand-gold text-brand-espresso text-center rounded-lg text-base font-bold uppercase tracking-wider hover:bg-brand-goldLight transition-colors">Contact / Booking</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. DYNAMIC HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen w-full bg-brand-gold flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute inset-0 hero-pattern opacity-10 pointer-events-none"></div>
+        <!-- Giant Spinning Vinyl SVG Watermark -->
+        <svg class="absolute -right-40 -bottom-40 w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] text-brand-espresso/10 animate-spin-slow pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+            <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="12 6"/>
+            <circle cx="100" cy="100" r="75" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="100" cy="100" r="35" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="18" />
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
+            <!-- Official Unaltered Brand Logo (Hero Centerpiece on Gold Background) -->
+            <!-- NOTE: Place 'LOGO-Mizikotop-Transparent.png' in the same directory as index.html in your GitHub repository. -->
+            <div class="flex justify-center items-center mb-6">
+                <img src="LOGO-Mizikotop-Transparent.png" alt="MIZIKOTOP Caribbean Band Official Logo" class="w-full max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl h-auto object-contain select-none" />
+            </div>
+
+            <!-- Tagline -->
+            <p class="text-brand-espresso font-bold text-lg sm:text-2xl md:text-3xl max-w-2xl mx-auto mb-8 tracking-tight">
+                High-voltage rhythms. Unstoppable energy. Feel the pulse of the sound.
+            </p>
+
+            <!-- Animated Equalizer Bars -->
+            <div class="flex items-end justify-center gap-2 h-14 mb-10" aria-hidden="true">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+
+            <!-- Dual CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#tour" class="w-full sm:w-auto px-8 py-4 bg-brand-espresso hover:bg-brand-dark text-white font-display text-xl tracking-wider uppercase rounded-xl shadow-2xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-ticket text-brand-gold"></i> Tour Dates
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-brand-tint text-brand-espresso font-display text-xl tracking-wider uppercase rounded-xl shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-calendar-check"></i> Book the Band
+                </a>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <a href="#tour" aria-label="Scroll to tour dates" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-brand-espresso/80 hover:text-brand-espresso animate-bounce">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- ==================== 3. UPCOMING TOUR DATES SECTION ==================== -->
+    <section id="tour" class="py-24 bg-brand-tint text-brand-espresso">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-extrabold uppercase tracking-widest text-sm">On The Road</span>
+                <h2 class="font-display text-5xl sm:text-6xl uppercase text-brand-espresso mt-2">
+                    Tour Dates &amp; <span class="text-brand-gold">Shows</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-brand-espresso mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Tour List -->
+            <div class="space-y-4 reveal" id="tour-list">
+                <!-- Show 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-brand-espresso/10 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all transform hover:-translate-y-0.5">
+                    <div class="flex items-center gap-5">
+                        <div class="bg-brand-gold text-brand-espresso rounded-xl px-4 py-2.5 text-center min-w-[85px] shadow-sm">
+                            <span class="block text-xs font-extrabold uppercase tracking-wider">JAN</span>
+                            <span class="block font-display text-3xl leading-none">23</span>
+                            <span class="block text-[10px] font-bold tracking-wider mt-0.5">2027</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-brand-espresso">MIZIKOTOP @ Tapestry</h3>
+                            <p class="text-brand-espresso/70 text-sm flex items-center gap-1.5 mt-1">
+                                <i class="fa-solid fa-location-dot text-brand-gold"></i> Tapestry Kensington Market
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-green-100 text-green-800 text-xs font-bold uppercase">On Sale</span>
+                        <button onclick="openRsvpModal('MIZIKOTOP @ Tapestry', 'Jan 23, 2027 - Tapestry Kensington Market')" class="w-full md:w-auto px-6 py-3 bg-brand-espresso hover:bg-brand-gold hover:text-brand-espresso text-white font-bold uppercase text-sm tracking-wider rounded-xl transition-colors">
+                            Get Tickets
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Show 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-brand-espresso/10 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all transform hover:-translate-y-0.5">
+                    <div class="flex items-center gap-5">
+                        <div class="bg-brand-gold text-brand-espresso rounded-xl px-4 py-2.5 text-center min-w-[85px] shadow-sm">
+                            <span class="block text-xs font-extrabold uppercase tracking-wider">APR</span>
+                            <span class="block font-display text-3xl leading-none">03</span>
+                            <span class="block text-[10px] font-bold tracking-wider mt-0.5">2027</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-brand-espresso">MIZIKOTOP @ TBA</h3>
+                            <p class="text-brand-espresso/70 text-sm flex items-center gap-1.5 mt-1">
+                                <i class="fa-solid fa-location-dot text-brand-gold"></i> TBA
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-gray-200 text-gray-700 text-xs font-bold uppercase">TBA</span>
+                        <button onclick="openRsvpModal('MIZIKOTOP @ TBA', 'Apr 3, 2027 - TBA')" class="w-full md:w-auto px-6 py-3 bg-brand-gold hover:bg-brand-goldLight text-brand-espresso font-bold uppercase text-sm tracking-wider rounded-xl transition-colors">
+                            RSVP / Updates
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Show 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-brand-espresso/10 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all transform hover:-translate-y-0.5">
+                    <div class="flex items-center gap-5">
+                        <div class="bg-brand-espresso/20 text-brand-espresso rounded-xl px-4 py-2.5 text-center min-w-[85px]">
+                            <span class="block text-xs font-extrabold uppercase tracking-wider">OCT</span>
+                            <span class="block font-display text-3xl leading-none">10</span>
+                            <span class="block text-[10px] font-bold tracking-wider mt-0.5">2027</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-brand-espresso">MIZIKOTOP @ TBA</h3>
+                            <p class="text-brand-espresso/70 text-sm flex items-center gap-1.5 mt-1">
+                                <i class="fa-solid fa-location-dot text-brand-gold"></i> TBA
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-gray-200 text-gray-700 text-xs font-bold uppercase">TBA</span>
+                        <button onclick="openRsvpModal('MIZIKOTOP @ TBA', 'Oct 10, 2027 - TBA')" class="w-full md:w-auto px-6 py-3 bg-brand-gold hover:bg-brand-goldLight text-brand-espresso font-bold uppercase text-sm tracking-wider rounded-xl transition-colors">
+                            RSVP / Updates
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT & BAND MEMBERS SECTION ==================== -->
+    <section id="band" class="py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Bio Split Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20 reveal">
+                <div class="lg:col-span-5">
+                    <span class="text-brand-gold font-bold uppercase tracking-widest text-sm">Our Story</span>
+                    <h2 class="font-display text-5xl sm:text-6xl uppercase text-white mt-2 leading-none">
+                        The Sound of <span class="text-brand-gold">MIZIK</span>OTOP
+                    </h2>
+                    <div class="w-20 h-1.5 bg-brand-gold mt-5 rounded-full"></div>
+                </div>
+                <div class="lg:col-span-7 text-white/80 text-lg leading-relaxed space-y-4">
+                    <p>
+                        Born from a shared passion for infectious live grooves and bold musical fusion, <strong class="text-white">MIZIKOTOP</strong> delivers an unforgettable stage experience that turns every venue into a celebration.
+                    </p>
+                    <p>
+                        Blending driving percussion, soulful brass, crisp guitar riffs, and electrifying vocals, the band bridges classic island warmth with modern global energy. Whether headlining major festivals or lighting up intimate club nights, MIZIKOTOP brings pure rhythm from the very first beat.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Band Members Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Member 1: Pam -->
+                <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-white tracking-wide uppercase">Pam</h3>
+                    <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">Lead Singer</p>
+                    <p class="text-white/60 text-sm mt-3">Powerful vocals and magnetic stage energy.</p>
+                </div>
+
+                <!-- Member 2: Bruce -->
+                <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microphone"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-white tracking-wide uppercase">Bruce</h3>
+                    <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">Lead Singer</p>
+                    <p class="text-white/60 text-sm mt-3">Dynamic frontman bringing vibrant Caribbean soul.</p>
+                </div>
+
+                <!-- Member 3: David -->
+                <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-white tracking-wide uppercase">David</h3>
+                    <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">Chorus</p>
+                    <p class="text-white/60 text-sm mt-3">Rich vocal harmonies that elevate every track.</p>
+                </div>
+
+                <!-- Member 4: Sica -->
+                <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-drum"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-white tracking-wide uppercase">Sica</h3>
+                    <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">Drums</p>
+                    <p class="text-white/60 text-sm mt-3">The relentless heartbeat driving every live set.</p>
+                </div>
+
+                <!-- Member 5: Tooky -->
+                <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-guitar"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-white tracking-wide uppercase">Tooky</h3>
+                    <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">Guitar &amp; Bass</p>
+                    <p class="text-white/60 text-sm mt-3">Groovy basslines paired with sharp rhythmic chops.</p>
+                </div>
+
+                <!-- Member 6: Yann -->
+                <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-white tracking-wide uppercase">Yann</h3>
+                    <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">Keyboard</p>
+                    <p class="text-white/60 text-sm mt-3">Lush harmonies and modern island synth textures.</p>
+                </div>
+            </div>
+
+            <!-- Behind the Scenes / The Team Subsection -->
+            <div class="mt-16 pt-12 border-t border-brand-gold/20 reveal">
+                <div class="text-center mb-10">
+                    <span class="text-brand-gold font-bold uppercase tracking-widest text-sm">Behind The Scenes</span>
+                    <h3 class="font-display text-3xl sm:text-4xl uppercase text-white mt-2">
+                        The <span class="text-brand-gold">Team</span>
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                    <!-- Team Member 1: Kristel -->
+                    <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                        <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <h3 class="font-display text-2xl text-white tracking-wide uppercase">Kristel</h3>
+                        <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">Marketing / Communication</p>
+                        <p class="text-white/60 text-sm mt-3">Shaping the brand, promotions, and audience connection.</p>
+                    </div>
+
+                    <!-- Team Member 2: Misteuring -->
+                    <div class="group bg-brand-espresso border border-brand-gold/20 rounded-2xl p-6 text-center hover:border-brand-gold transition-all transform hover:-translate-y-2 shadow-xl">
+                        <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-compact-disc"></i>
+                        </div>
+                        <h3 class="font-display text-2xl text-white tracking-wide uppercase">Misteuring</h3>
+                        <p class="text-brand-gold text-sm font-semibold uppercase tracking-wider mt-1">DJ / Sound Technician</p>
+                        <p class="text-white/60 text-sm mt-3">Crafting live mixes and crisp sound engineering on stage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. GALLERY / VIBES SECTION ==================== -->
+    <section id="gallery" class="py-24 bg-brand-espresso">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold uppercase tracking-widest text-sm">Visual Vibes</span>
+                <h2 class="font-display text-5xl sm:text-6xl uppercase text-white mt-2">
+                    Live <span class="text-brand-gold">Moments</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-brand-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Gallery Grid (High-Contrast Styled SVG Artwork - No Broken External URLs) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Art Card 1 -->
+                <button onclick="openLightbox('Live at Mainstage', 'Electric crowd energy during our sold-out summer headliner.')" class="group relative h-64 rounded-2xl overflow-hidden bg-brand-gold text-left shadow-xl focus:outline-none">
+                    <svg class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 300" fill="none">
+                        <circle cx="200" cy="150" r="120" stroke="#261200" stroke-width="24"/>
+                        <path d="M50 250 L150 100 L250 180 L350 60" stroke="#261200" stroke-width="14" stroke-linecap="round"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent p-6 flex flex-col justify-end">
+                        <i class="fa-solid fa-expand absolute top-4 right-4 text-white/80 group-hover:text-brand-gold transition-colors"></i>
+                        <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Stage Life</span>
+                        <h3 class="font-display text-2xl text-white uppercase">Live at Mainstage</h3>
+                    </div>
+                </button>
+
+                <!-- Art Card 2 -->
+                <button onclick="openLightbox('Studio Sessions', 'Late-night analog recordings for our upcoming 2026 EP.')" class="group relative h-64 rounded-2xl overflow-hidden bg-brand-dark border border-brand-gold/30 text-left shadow-xl focus:outline-none">
+                    <svg class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 300" fill="none">
+                        <rect x="60" y="80" width="24" height="140" rx="12" fill="#DF9D0B"/>
+                        <rect x="110" y="40" width="24" height="220" rx="12" fill="#DF9D0B"/>
+                        <rect x="160" y="100" width="24" height="100" rx="12" fill="#FFFFFF"/>
+                        <rect x="210" y="60" width="24" height="180" rx="12" fill="#DF9D0B"/>
+                        <rect x="260" y="110" width="24" height="80" rx="12" fill="#FFFFFF"/>
+                        <rect x="310" y="75" width="24" height="150" rx="12" fill="#DF9D0B"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-transparent to-transparent p-6 flex flex-col justify-end">
+                        <i class="fa-solid fa-expand absolute top-4 right-4 text-white/80 group-hover:text-brand-gold transition-colors"></i>
+                        <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Behind The Scenes</span>
+                        <h3 class="font-display text-2xl text-white uppercase">Studio Sessions</h3>
+                    </div>
+                </button>
+
+                <!-- Art Card 3 -->
+                <button onclick="openLightbox('Vinyl Pressing', 'Limited-edition Gold & Espresso collector vinyl records.')" class="group relative h-64 rounded-2xl overflow-hidden bg-white text-left shadow-xl focus:outline-none">
+                    <svg class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 300" fill="none">
+                        <circle cx="200" cy="150" r="115" fill="#261200"/>
+                        <circle cx="200" cy="150" r="85" stroke="#DF9D0B" stroke-width="2" stroke-dasharray="6 4"/>
+                        <circle cx="200" cy="150" r="40" fill="#DF9D0B"/>
+                        <circle cx="200" cy="150" r="10" fill="#261200"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/10 to-transparent p-6 flex flex-col justify-end">
+                        <i class="fa-solid fa-expand absolute top-4 right-4 text-brand-espresso group-hover:text-brand-gold transition-colors"></i>
+                        <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Merchandise</span>
+                        <h3 class="font-display text-2xl text-white uppercase">Vinyl Pressing</h3>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT & BOOKING SECTION ==================== -->
+    <section id="contact" class="py-24 bg-brand-gold text-brand-espresso relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <span class="font-extrabold uppercase tracking-widest text-sm text-brand-espresso/80">Get In Touch</span>
+                <h2 class="font-display text-5xl sm:text-6xl uppercase text-brand-espresso mt-2">
+                    Booking &amp; <span class="text-white">Contact</span>
+                </h2>
+                <p class="mt-3 text-brand-espresso/90 font-medium max-w-xl mx-auto">
+                    Ready to bring MIZIKOTOP to your festival, venue, or private event? Drop us a message below.
+                </p>
+            </div>
+
+            <!-- Booking Form Card -->
+            <div class="reveal bg-white rounded-3xl p-8 sm:p-10 shadow-2xl">
+                <form id="booking-form" class="space-y-6" novalidate>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-bold uppercase tracking-wider text-brand-espresso mb-2">Your Name *</label>
+                            <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3.5 rounded-xl bg-brand-tint border border-brand-espresso/20 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/40 outline-none transition-all text-brand-espresso">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-bold uppercase tracking-wider text-brand-espresso mb-2">Email Address *</label>
+                            <input type="email" id="email" required placeholder="booking@example.com" class="w-full px-4 py-3.5 rounded-xl bg-brand-tint border border-brand-espresso/20 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/40 outline-none transition-all text-brand-espresso">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="event-date" class="block text-sm font-bold uppercase tracking-wider text-brand-espresso mb-2">Event Date &amp; Location</label>
+                        <input type="text" id="event-date" placeholder="e.g., July 12, 2026 - Fort-de-France" class="w-full px-4 py-3.5 rounded-xl bg-brand-tint border border-brand-espresso/20 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/40 outline-none transition-all text-brand-espresso">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-bold uppercase tracking-wider text-brand-espresso mb-2">Message / Event Details *</label>
+                        <textarea id="message" rows="4" required placeholder="Tell us about your event, expected audience, and set requirements..." class="w-full px-4 py-3.5 rounded-xl bg-brand-tint border border-brand-espresso/20 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/40 outline-none transition-all text-brand-espresso resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-brand-espresso hover:bg-brand-dark text-white font-display text-xl uppercase tracking-wider rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-paper-plane text-brand-gold"></i> Send Booking Inquiry
+                    </button>
+                </form>
+
+                <!-- Direct Contact Strip -->
+                <div class="mt-8 pt-6 border-t border-brand-espresso/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-semibold">
+                    <a href="mailto:mizik@otop.live" class="flex items-center gap-2 text-brand-espresso hover:text-brand-gold transition-colors">
+                        <i class="fa-solid fa-envelope text-brand-gold text-lg"></i> mizik@otop.live
+                    </a>
+                    <div class="flex items-center gap-4 text-xl">
+                        <a href="#" aria-label="Instagram" class="text-brand-espresso hover:text-brand-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube" class="text-brand-espresso hover:text-brand-gold transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Spotify" class="text-brand-espresso hover:text-brand-gold transition-colors"><i class="fa-brands fa-spotify"></i></a>
+                        <a href="#" aria-label="TikTok" class="text-brand-espresso hover:text-brand-gold transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-brand-dark border-t border-brand-gold/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Footer Official Logo on Gold Background -->
+            <!-- NOTE: Place 'LOGO-Mizikotop-Transparent.png' in the same directory as index.html in your GitHub repository. -->
+            <a href="#home" class="bg-brand-gold px-3 py-1.5 rounded-lg flex items-center justify-center shadow-md">
+                <img src="LOGO-Mizikotop-Transparent.png" alt="MIZIKOTOP Caribbean Band Official Logo" class="h-9 sm:h-10 w-auto object-contain" />
+            </a>
+
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-white/70 font-medium">
+                <a href="#home" class="hover:text-brand-gold transition-colors">Home</a>
+                <a href="#tour" class="hover:text-brand-gold transition-colors">Tour</a>
+                <a href="#band" class="hover:text-brand-gold transition-colors">Band</a>
+                <a href="#gallery" class="hover:text-brand-gold transition-colors">Gallery</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors">Booking</a>
+            </div>
+
+            <p class="text-white/50 text-sm">
+                &copy; 2026 MIZIKOTOP. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & TOAST NOTIFICATION ==================== -->
+
+    <!-- RSVP / Ticket Confirmation Modal -->
+    <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-brand-espresso border border-brand-gold/40 rounded-3xl p-8 max-w-md w-full shadow-2xl text-center relative">
+            <button onclick="closeRsvpModal()" aria-label="Close modal" class="absolute top-4 right-4 text-white/60 hover:text-brand-gold text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-16 h-16 bg-brand-gold/20 text-brand-gold rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+            <h3 id="rsvp-venue" class="font-display text-3xl text-white uppercase">Venue Name</h3>
+            <p id="rsvp-date" class="text-brand-gold text-sm font-semibold mt-1 mb-6">Date &amp; Location</p>
+            <p class="text-white/70 text-sm mb-6">
+                Leave your email to receive the direct ticket link or RSVP confirmation for this show.
+            </p>
+            <input type="email" id="rsvp-email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-brand-gold/30 text-white placeholder-white/40 focus:border-brand-gold outline-none mb-4">
+            <button onclick="confirmRsvp()" class="w-full py-3.5 bg-brand-gold hover:bg-brand-goldLight text-brand-espresso font-bold uppercase tracking-wider rounded-xl transition-colors">
+                Confirm RSVP
+            </button>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+        <div class="bg-brand-espresso border border-brand-gold/40 rounded-3xl p-8 max-w-lg w-full text-center relative shadow-2xl">
+            <button onclick="closeLightbox()" aria-label="Close lightbox" class="absolute top-4 right-4 text-white/60 hover:text-brand-gold text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-20 h-20 rounded-2xl bg-brand-gold text-brand-espresso flex items-center justify-center text-4xl mx-auto mb-5">
+                <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <h3 id="lightbox-title" class="font-display text-3xl text-white uppercase mb-2">Title</h3>
+            <p id="lightbox-desc" class="text-white/80 text-base leading-relaxed">Description</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-espresso border-2 border-brand-gold text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-brand-gold text-xl"></i>
+            <span id="toast-message" class="font-semibold text-sm">Message sent!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* ---------- 1. Mobile Navigation Drawer ---------- */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuIcon.className = isOpen ? 'fa-solid fa-xmark text-2xl' : 'fa-solid fa-bars text-2xl';
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        /* ---------- 2. Scroll Reveal Animation (IntersectionObserver) ---------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* ---------- 3. Modals & Toast Notifications ---------- */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // RSVP Modal
+        const rsvpModal = document.getElementById('rsvp-modal');
+        function openRsvpModal(venue, date) {
+            document.getElementById('rsvp-venue').textContent = venue;
+            document.getElementById('rsvp-date').textContent = date;
+            document.getElementById('rsvp-email').value = '';
+            rsvpModal.classList.remove('hidden');
+            rsvpModal.classList.add('flex');
+        }
+        function closeRsvpModal() {
+            rsvpModal.classList.add('hidden');
+            rsvpModal.classList.remove('flex');
+        }
+        function confirmRsvp() {
+            const email = document.getElementById('rsvp-email').value.trim();
+            if (!email || !email.includes('@')) {
+                showToast('Please enter a valid email address.');
+                return;
+            }
+            closeRsvpModal();
+            showToast('RSVP confirmed! Ticket details sent to your inbox.');
+        }
+
+        // Lightbox Modal
+        const lightboxModal = document.getElementById('lightbox-modal');
+        function openLightbox(title, desc) {
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-desc').textContent = desc;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+        }
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+        }
+
+        /* ---------- 5. Booking Form Validation ---------- */
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !email.includes('@') || !message) {
+                showToast('Please fill out all required fields.');
+                return;
+            }
+
+            e.target.reset();
+            showToast('Thank you! Your booking inquiry has been sent.');
+        });
+    </script>
+</body>
+</html>
