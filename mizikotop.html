@@ -162,7 +162,7 @@
                     <a href="#show" class="text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-gold transition-colors">Upcoming Shows</a>
                     <a href="#band" class="text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-gold transition-colors">Band</a>
                     <a href="#gallery" class="text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-gold transition-colors">Gallery</a>
-                    <a href="#contact" class="px-5 py-2.5 bg-brand-gold hover:bg-brand-goldLight text-brand-espresso font-bold uppercase tracking-wider text-sm rounded-lg shadow-md transition-all transform hover:-translate-y-0.5">
+                    <a href="contact" class="px-5 py-2.5 bg-brand-gold hover:bg-brand-goldLight text-brand-espresso font-bold uppercase tracking-wider text-sm rounded-lg shadow-md transition-all transform hover:-translate-y-0.5">
                         Book Us
                     </a>
                 </nav>
@@ -456,52 +456,98 @@
                 <div class="w-20 h-1.5 bg-brand-gold mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <!-- Gallery Grid (High-Contrast Styled SVG Artwork - No Broken External URLs) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-                <!-- Art Card 1 -->
-                <button onclick="openLightbox('Live at Mainstage', 'Electric crowd energy during our sold-out summer headliner.')" class="group relative h-64 rounded-2xl overflow-hidden bg-brand-gold text-left shadow-xl focus:outline-none">
-                    <svg class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 300" fill="none">
-                        <circle cx="200" cy="150" r="120" stroke="#261200" stroke-width="24"/>
-                        <path d="M50 250 L150 100 L250 180 L350 60" stroke="#261200" stroke-width="14" stroke-linecap="round"/>
-                    </svg>
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent p-6 flex flex-col justify-end">
-                        <i class="fa-solid fa-expand absolute top-4 right-4 text-white/80 group-hover:text-brand-gold transition-colors"></i>
-                        <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Stage Life</span>
-                        <h3 class="font-display text-2xl text-white uppercase">Live at Mainstage</h3>
+            <!-- Subsection 1: Stage Life (3 Videos) -->
+            <div class="mb-16 reveal">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2 h-8 bg-brand-gold rounded-full"></span>
+                    <h3 class="font-display text-3xl sm:text-4xl uppercase text-white tracking-wide">
+                        Stage <span class="text-brand-gold">Life</span>
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Stage Life Video 1 -->
+                    <div class="bg-brand-dark border border-brand-gold/25 rounded-2xl overflow-hidden shadow-xl hover:border-brand-gold transition-all group">
+                        <div class="relative aspect-video bg-black flex items-center justify-center">
+                            <!-- NOTE: Replace src with your Stage Life video file path later (e.g., videos/stage-life-1.mp4) -->
+                            <video controls preload="metadata" class="w-full h-full object-cover" poster="https://placehold.co/640x360/261200/DF9D0B?text=Stage+Life+1">
+                                <source src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-brand-gold text-[10px] font-bold uppercase tracking-widest">Stage Life</span>
+                                <h4 class="font-display text-xl text-white uppercase">Live Set Highlight 1</h4>
+                            </div>
+                            <i class="fa-solid fa-play-circle text-brand-gold text-2xl opacity-80 group-hover:opacity-100"></i>
+                        </div>
                     </div>
-                </button>
 
-                <!-- Art Card 2 -->
-                <button onclick="openLightbox('Studio Sessions', 'Late-night analog recordings for our upcoming 2026 EP.')" class="group relative h-64 rounded-2xl overflow-hidden bg-brand-dark border border-brand-gold/30 text-left shadow-xl focus:outline-none">
-                    <svg class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 300" fill="none">
-                        <rect x="60" y="80" width="24" height="140" rx="12" fill="#DF9D0B"/>
-                        <rect x="110" y="40" width="24" height="220" rx="12" fill="#DF9D0B"/>
-                        <rect x="160" y="100" width="24" height="100" rx="12" fill="#FFFFFF"/>
-                        <rect x="210" y="60" width="24" height="180" rx="12" fill="#DF9D0B"/>
-                        <rect x="260" y="110" width="24" height="80" rx="12" fill="#FFFFFF"/>
-                        <rect x="310" y="75" width="24" height="150" rx="12" fill="#DF9D0B"/>
-                    </svg>
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-transparent to-transparent p-6 flex flex-col justify-end">
-                        <i class="fa-solid fa-expand absolute top-4 right-4 text-white/80 group-hover:text-brand-gold transition-colors"></i>
-                        <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Behind The Scenes</span>
-                        <h3 class="font-display text-2xl text-white uppercase">Studio Sessions</h3>
+                    <!-- Stage Life Video 2 -->
+                    <div class="bg-brand-dark border border-brand-gold/25 rounded-2xl overflow-hidden shadow-xl hover:border-brand-gold transition-all group">
+                        <div class="relative aspect-video bg-black flex items-center justify-center">
+                            <!-- NOTE: Replace src with your Stage Life video file path later (e.g., videos/stage-life-2.mp4) -->
+                            <video controls preload="metadata" class="w-full h-full object-cover" poster="https://placehold.co/640x360/261200/DF9D0B?text=Stage+Life+2">
+                                <source src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-brand-gold text-[10px] font-bold uppercase tracking-widest">Stage Life</span>
+                                <h4 class="font-display text-xl text-white uppercase">Live Set Highlight 2</h4>
+                            </div>
+                            <i class="fa-solid fa-play-circle text-brand-gold text-2xl opacity-80 group-hover:opacity-100"></i>
+                        </div>
                     </div>
-                </button>
+                </div>
+            </div>
 
-                <!-- Art Card 3 -->
-                <button onclick="openLightbox('Vinyl Pressing', 'Limited-edition Gold & Espresso collector vinyl records.')" class="group relative h-64 rounded-2xl overflow-hidden bg-white text-left shadow-xl focus:outline-none">
-                    <svg class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 300" fill="none">
-                        <circle cx="200" cy="150" r="115" fill="#261200"/>
-                        <circle cx="200" cy="150" r="85" stroke="#DF9D0B" stroke-width="2" stroke-dasharray="6 4"/>
-                        <circle cx="200" cy="150" r="40" fill="#DF9D0B"/>
-                        <circle cx="200" cy="150" r="10" fill="#261200"/>
-                    </svg>
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/10 to-transparent p-6 flex flex-col justify-end">
-                        <i class="fa-solid fa-expand absolute top-4 right-4 text-brand-espresso group-hover:text-brand-gold transition-colors"></i>
-                        <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Merchandise</span>
-                        <h3 class="font-display text-2xl text-white uppercase">Vinyl Pressing</h3>
+            <!-- Subsection 2: Behind the Scenes (3 Videos) -->
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2 h-8 bg-brand-gold rounded-full"></span>
+                    <h3 class="font-display text-3xl sm:text-4xl uppercase text-white tracking-wide">
+                        Behind the <span class="text-brand-gold">Scenes</span>
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Behind the Scenes Video 1 -->
+                    <div class="bg-brand-dark border border-brand-gold/25 rounded-2xl overflow-hidden shadow-xl hover:border-brand-gold transition-all group">
+                        <div class="relative aspect-video bg-black flex items-center justify-center">
+                            <!-- NOTE: Replace src with your Behind the Scenes video file path later (e.g., videos/bts-1.mp4) -->
+                            <video controls preload="metadata" class="w-full h-full object-cover" poster="https://placehold.co/640x360/261200/FFFFFF?text=Behind+the+Scenes+1">
+                                <source src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-brand-gold text-[10px] font-bold uppercase tracking-widest">Behind the Scenes</span>
+                                <h4 class="font-display text-xl text-white uppercase">Rehearsal &amp; Soundcheck</h4>
+                            </div>
+                            <i class="fa-solid fa-play-circle text-brand-gold text-2xl opacity-80 group-hover:opacity-100"></i>
+                        </div>
                     </div>
-                </button>
+
+                    <!-- Behind the Scenes Video 2 -->
+                    <div class="bg-brand-dark border border-brand-gold/25 rounded-2xl overflow-hidden shadow-xl hover:border-brand-gold transition-all group">
+                        <div class="relative aspect-video bg-black flex items-center justify-center">
+                            <!-- NOTE: Replace src with your Behind the Scenes video file path later (e.g., videos/bts-2.mp4) -->
+                            <video controls preload="metadata" class="w-full h-full object-cover" poster="https://placehold.co/640x360/261200/FFFFFF?text=Behind+the+Scenes+2">
+                                <source src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-brand-gold text-[10px] font-bold uppercase tracking-widest">Behind the Scenes</span>
+                                <h4 class="font-display text-xl text-white uppercase">Backstage Moments</h4>
+                            </div>
+                            <i class="fa-solid fa-play-circle text-brand-gold text-2xl opacity-80 group-hover:opacity-100"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
