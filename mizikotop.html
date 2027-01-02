@@ -818,67 +818,73 @@
 
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        /* ---------- 3. Modals & Toast Notifications ---------- */
-        function showToast(msg) {
+        /* ---------- 3. Toast Notification Helper ---------- */
+        let toastTimeout;
+        function showToast(message) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3500);
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 4000);
         }
 
-        // RSVP Modal
+        /* ---------- 4. RSVP Modal ---------- */
         const rsvpModal = document.getElementById('rsvp-modal');
-        function openRsvpModal(venue, date) {
-            document.getElementById('rsvp-venue').textContent = venue;
-            document.getElementById('rsvp-date').textContent = date;
-            document.getElementById('rsvp-email').value = '';
+        const rsvpTitle = document.getElementById('rsvp-title');
+        const rsvpSubtitle = document.getElementById('rsvp-subtitle');
+        const rsvpShowInput = document.getElementById('rsvp-show-input');
+        const rsvpForm = document.getElementById('rsvp-form');
+
+        function openRsvpModal(title, subtitle) {
+            rsvpTitle.textContent = title;
+            rsvpSubtitle.textContent = subtitle;
+            rsvpShowInput.value = `${title} (${subtitle})`;
             rsvpModal.classList.remove('hidden');
-            rsvpModal.classList.add('flex');
         }
+
         function closeRsvpModal() {
             rsvpModal.classList.add('hidden');
-            rsvpModal.classList.remove('flex');
         }
-        function confirmRsvp() {
-            const email = document.getElementById('rsvp-email').value.trim();
-            if (!email || !email.includes('@')) {
-                showToast('Please enter a valid email address.');
-                return;
+
+        rsvpModal.addEventListener('click', (e) => {
+            if (e.target === rsvpModal) closeRsvpModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeRsvpModal();
+        });
+
+        /* ---------- 5. Formspree AJAX Integrations ---------- */
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        formspree('initForm', {
+            formElement: '#booking-form',
+            formId: 'xgayqrvd',
+            onSuccess: function () {
+                showToast('Thank you! Your booking inquiry has been sent.');
+            },
+            onError: function () {
+                showToast('Oops! There was a problem submitting your inquiry.');
             }
-            closeRsvpModal();
-            showToast('RSVP confirmed! Ticket details sent to your inbox.');
-        }
+        });
 
-        // Lightbox Modal
-        const lightboxModal = document.getElementById('lightbox-modal');
-        function openLightbox(title, desc) {
-            document.getElementById('lightbox-title').textContent = title;
-            document.getElementById('lightbox-desc').textContent = desc;
-            lightboxModal.classList.remove('hidden');
-            lightboxModal.classList.add('flex');
-        }
-        function closeLightbox() {
-            lightboxModal.classList.add('hidden');
-            lightboxModal.classList.remove('flex');
-        }
-
-        /* ---------- 5. Booking Form Validation ---------- */
-        /* document.getElementById('booking-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const message = document.getElementById('message').value.trim();
-
-            if (!name || !email || !email.includes('@') || !message) {
-                showToast('Please fill out all required fields.');
-                return;
+        formspree('initForm', {
+            formElement: '#rsvp-form',
+            formId: 'mbgyeonj',
+            onSuccess: function () {
+                closeRsvpModal();
+                rsvpForm.reset();
+                showToast('You are on the list! We will notify you with updates.');
+            },
+            onError: function () {
+                showToast('Oops! There was a problem saving your RSVP.');
             }
-
-            e.target.reset();
-            showToast('Thank you! Your booking inquiry has been sent.');
-        });*/
-    </script>
+        });    </script>
 </body>
 </html>
